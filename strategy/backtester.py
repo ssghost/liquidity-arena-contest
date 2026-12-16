@@ -68,12 +68,19 @@ class Backtester:
         if not raw_news_list:
             return []
 
+        # >>> [MODIFICATION START: Bad_load_news_timeline mapping] >>>
+        raw_news_list.sort(key=lambda x: x.get("timestamp", 0))
+        min_news_ts = raw_news_list[0].get("timestamp", 0)
+
         timeline: List[Dict[str, Any]] = []
-        total_news = len(raw_news_list)
         for idx, news in enumerate(raw_news_list):
             item = dict(news)
-            item["sim_timestamp"] = sim_start_time + (idx / max(1, total_news)) * 165600.0
+            offset = news.get("timestamp", 0) - min_news_ts
+            if offset < 0 or offset > 172800:
+                offset = (idx / max(1, len(raw_news_list))) * 165600.0
+            item["sim_timestamp"] = sim_start_time + offset
             timeline.append(item)
+        # <<< [MODIFICATION END] <<<
 
         timeline.sort(key=lambda x: x["sim_timestamp"])
         return timeline
