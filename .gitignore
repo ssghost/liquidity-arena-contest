@@ -227,3 +227,5 @@ docs/
 .aider*
 logs/*
 !logs/backtest_summary.json
+logs/*
+!logs/backtest_summary.json
