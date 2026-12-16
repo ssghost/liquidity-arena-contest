@@ -223,6 +223,8 @@ node_modules/
 data/
 docs/
 
-logs/
 .DS_Store
 .aider*
+
+logs/*
+!logs/backtest_summary.json
