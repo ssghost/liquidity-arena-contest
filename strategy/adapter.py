@@ -18,6 +18,9 @@ class StrategyAdapter:
         ema_alpha: float = 0.08,
         trend_alpha: float = 0.00033,
         max_spread_bps: float = 2.5,
+        # >>> [MODIFICATION START: Add NLP TTL] >>>
+        nlp_ttl_seconds: float = 3600.0,
+        # <<< [MODIFICATION END] <<<
     ):
         self.risk_manager = risk_manager
         self.logger = reasoning_logger
@@ -31,6 +34,9 @@ class StrategyAdapter:
         self.ema_alpha = ema_alpha
         self.trend_alpha = trend_alpha
         self.max_spread_bps = max_spread_bps
+        # >>> [MODIFICATION START: Save TTL] >>>
+        self.nlp_ttl_seconds = nlp_ttl_seconds
+        # <<< [MODIFICATION END] <<<
 
         self.position_age: Dict[str, int] = {}
         self.cooldown_counter: Dict[str, int] = {}
@@ -101,6 +107,9 @@ class StrategyAdapter:
         bids: List[List[float]],
         asks: List[List[float]],
         nlp_intel: Optional[Dict[str, Any]] = None,
+        # >>> [MODIFICATION START: receive current_time] >>>
+        current_time: float = 0.0,
+        # <<< [MODIFICATION END] <<<
     ) -> Dict[str, Any]:
         features = self.calculate_microstructure_features(bids, asks, symbol=symbol)
         mid_price = features["mid_price"]
@@ -152,13 +161,21 @@ class StrategyAdapter:
             and self.cooldown_counter.get(symbol, 0) == 0
             and spread_bps <= self.max_spread_bps
         ):
-            nlp_filter = nlp_intel.get("trade_action_filter", "ALLOW_ALL") if nlp_intel else "ALLOW_ALL"
-            directional_bias = nlp_intel.get("directional_bias", 0.0) if nlp_intel else 0.0
-            impact_level = nlp_intel.get("impact_level", "LOW") if nlp_intel else "LOW"
+            # >>> [MODIFICATION START: 依 current_time 與 nlp_ttl_seconds 過濾過期情資] >>>
+            active_nlp = None
+            if nlp_intel:
+                event_ts = nlp_intel.get("sim_timestamp") or nlp_intel.get("timestamp") or 0.0
+                if current_time == 0.0 or (current_time - event_ts) <= self.nlp_ttl_seconds:
+                    active_nlp = nlp_intel
+
+            nlp_filter = active_nlp.get("trade_action_filter", "ALLOW_ALL") if active_nlp else "ALLOW_ALL"
+            directional_bias = active_nlp.get("directional_bias", 0.0) if active_nlp else 0.0
+            impact_level = active_nlp.get("impact_level", "LOW") if active_nlp else "LOW"
             confidence = (
-                nlp_intel.get("confidence") or nlp_intel.get("confidence_score") or 0.5
-                if nlp_intel else 0.5
+                active_nlp.get("confidence") or active_nlp.get("confidence_score") or 0.5
+                if active_nlp else 0.5
             )
+            # <<< [MODIFICATION END] <<<
 
             if (
                 mid_price > trend_price

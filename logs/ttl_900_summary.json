@@ -1,0 +1,14 @@
+{
+  "initial_balance": 1000.0,
+  "final_nav": 1.0859,
+  "net_pnl_usd": 85.95,
+  "total_return_pct": 8.59,
+  "max_drawdown_pct": 6.47,
+  "sharpe_ratio": 17.67,
+  "total_orders": 113,
+  "closed_trades": 56,
+  "win_rate_pct": 53.57,
+  "profit_factor": 2.58,
+  "total_fees_paid": 93.8663,
+  "nlp_ttl_seconds": 900.0
+}

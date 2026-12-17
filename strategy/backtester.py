@@ -139,12 +139,15 @@ class Backtester:
                 if symbol in self.risk_manager.positions:
                     self.risk_manager.positions[symbol]["current_price"] = mid_price
 
+                # >>> [MODIFICATION START: receive current_time] >>>
                 decision_record = self.strategy.generate_decision(
                     symbol=symbol,
                     bids=bids,
                     asks=asks,
                     nlp_intel=current_nlp_intel,
+                    current_time=current_time,
                 )
+                # <<< [MODIFICATION END] <<<
 
                 action = decision_record["decision"]["action"]
                 params = decision_record["decision"]["order_params"]
