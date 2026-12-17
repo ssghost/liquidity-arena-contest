@@ -9,5 +9,7 @@
   "closed_trades": 54,
   "win_rate_pct": 48.15,
   "profit_factor": 2.34,
-  "total_fees_paid": 91.1984
+  "total_fees_paid": 91.1984,
+  "directional_bias_threshold": 0.0,
+  "tag": "bias_000"
 }

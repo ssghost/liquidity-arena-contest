@@ -1,0 +1,15 @@
+{
+  "initial_balance": 1000.0,
+  "final_nav": 0.9887,
+  "net_pnl_usd": -11.33,
+  "total_return_pct": -1.13,
+  "max_drawdown_pct": 3.01,
+  "sharpe_ratio": -6.62,
+  "total_orders": 28,
+  "closed_trades": 14,
+  "win_rate_pct": 21.43,
+  "profit_factor": 1.01,
+  "total_fees_paid": 23.2391,
+  "directional_bias_threshold": 0.2,
+  "tag": "bias_020"
+}

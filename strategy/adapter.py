@@ -18,6 +18,8 @@ class StrategyAdapter:
         ema_alpha: float = 0.08,
         trend_alpha: float = 0.00033,
         max_spread_bps: float = 2.5,
+        # Added: parameterize directional bias threshold for sensitivity testing
+        directional_bias_threshold: float = -0.2,
     ):
         self.risk_manager = risk_manager
         self.logger = reasoning_logger
@@ -31,6 +33,8 @@ class StrategyAdapter:
         self.ema_alpha = ema_alpha
         self.trend_alpha = trend_alpha
         self.max_spread_bps = max_spread_bps
+        # Added: store directional bias threshold
+        self.directional_bias_threshold = directional_bias_threshold
 
         self.position_age: Dict[str, int] = {}
         self.cooldown_counter: Dict[str, int] = {}
@@ -164,7 +168,8 @@ class StrategyAdapter:
                 mid_price > trend_price
                 and ema_obi > self.obi_threshold
                 and nlp_filter in ["ALLOW_ALL", "ALLOW_BUY_ONLY"]
-                and directional_bias >= -0.2
+                # Modified: replaced hardcoded -0.2 with self.directional_bias_threshold
+                and directional_bias >= self.directional_bias_threshold
             ):
                 target_size = self.default_order_size
                 if impact_level == "HIGH" and confidence >= 0.80:
