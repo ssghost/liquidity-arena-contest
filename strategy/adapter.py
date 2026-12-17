@@ -18,6 +18,7 @@ class StrategyAdapter:
         ema_alpha: float = 0.08,
         trend_alpha: float = 0.00033,
         max_spread_bps: float = 2.5,
+        enable_dynamic_sizing: bool = True,
     ):
         self.risk_manager = risk_manager
         self.logger = reasoning_logger
@@ -31,6 +32,7 @@ class StrategyAdapter:
         self.ema_alpha = ema_alpha
         self.trend_alpha = trend_alpha
         self.max_spread_bps = max_spread_bps
+        self.enable_dynamic_sizing = enable_dynamic_sizing
 
         self.position_age: Dict[str, int] = {}
         self.cooldown_counter: Dict[str, int] = {}
@@ -167,7 +169,11 @@ class StrategyAdapter:
                 and directional_bias >= -0.2
             ):
                 target_size = self.default_order_size
-                if impact_level == "HIGH" and confidence >= 0.80:
+                if (
+                    self.enable_dynamic_sizing
+                    and impact_level == "HIGH"
+                    and confidence >= 0.80
+                ):
                     target_size = min(self.max_inventory_qty, self.default_order_size * 1.20)
 
                 passed, r_reason, _ = self.risk_manager.evaluate_order(

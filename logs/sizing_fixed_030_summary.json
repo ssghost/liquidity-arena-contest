@@ -1,0 +1,16 @@
+{
+  "initial_balance": 1000.0,
+  "final_nav": 0.9621,
+  "net_pnl_usd": -37.9,
+  "total_return_pct": -3.79,
+  "max_drawdown_pct": 4.72,
+  "sharpe_ratio": -27.49,
+  "total_orders": 44,
+  "closed_trades": 22,
+  "win_rate_pct": 36.36,
+  "profit_factor": 0.65,
+  "total_fees_paid": 42.5452,
+  "sizing_mode": "sizing_fixed_030",
+  "enable_dynamic_sizing": false,
+  "default_order_size": 0.03
+}
